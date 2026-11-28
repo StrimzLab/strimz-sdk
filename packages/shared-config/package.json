@@ -1,0 +1,98 @@
+{
+  "name": "@strimz/shared-config",
+  "version": "0.14.0",
+  "description": "Single source of truth for chain definitions, token registry, fee tiers, webhook events, and agent flags.",
+  "license": "MIT",
+  "author": "Strimz <hello@strimz.finance>",
+  "homepage": "https://github.com/StrimzLab/strimz-sdk/tree/main/packages/shared-config#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StrimzLab/strimz-sdk.git",
+    "directory": "packages/shared-config"
+  },
+  "bugs": {
+    "email": "support@strimz.finance"
+  },
+  "keywords": [
+    "strimz",
+    "usdc",
+    "stablecoin",
+    "arc",
+    "billing"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./chains": {
+      "types": "./dist/chains.d.ts",
+      "import": "./dist/chains.js",
+      "require": "./dist/chains.cjs"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js",
+      "require": "./dist/tokens.cjs"
+    },
+    "./tiers": {
+      "types": "./dist/tiers.d.ts",
+      "import": "./dist/tiers.js",
+      "require": "./dist/tiers.cjs"
+    },
+    "./webhooks": {
+      "types": "./dist/webhooks.d.ts",
+      "import": "./dist/webhooks.js",
+      "require": "./dist/webhooks.cjs"
+    },
+    "./api-keys": {
+      "types": "./dist/api-keys.d.ts",
+      "import": "./dist/api-keys.js",
+      "require": "./dist/api-keys.cjs"
+    },
+    "./agents": {
+      "types": "./dist/agents.d.ts",
+      "import": "./dist/agents.js",
+      "require": "./dist/agents.cjs"
+    },
+    "./cctp": {
+      "types": "./dist/cctp.d.ts",
+      "import": "./dist/cctp.js",
+      "require": "./dist/cctp.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "viem": "^2.22.6"
+  },
+  "devDependencies": {
+    "@strimz/eslint-config": "workspace:*",
+    "@strimz/tsconfig": "workspace:*",
+    "eslint": "^9.18.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
