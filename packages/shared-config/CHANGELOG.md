@@ -1,5 +1,16 @@
 # @strimz/shared-config
 
+## 0.15.0
+
+### Minor Changes
+
+- ec964ce: Add the networks a payer can send USDC from to pay a Strimz checkout (`crossChainSources`, `crossChainSource`, `parseDisabledCrossChainSources`) and the cross-chain payment attempt schemas (`crossChainAttemptViewSchema`, `crossChainStatusSchema`, `crossChainBurnInputSchema`).
+- ec964ce: Yield page (#595): `YIELD_TERMS_VERSION` and `YIELD_FEE_BPS` in shared-config, and the Yield view and input schemas (`yieldOverviewSchema`, `yieldSessionViewSchema`, `yieldMoveInputSchema`, ...) in shared-types.
+
+### Patch Changes
+
+- ec964ce: `WEBHOOK_DELIVERY_ID_HEADER` is now `x-strimz-delivery-id`, the header Strimz actually sends. The old value never matched, so receivers that deduplicated with the constant read nothing.
+
 ## 0.14.1
 
 ### Patch Changes

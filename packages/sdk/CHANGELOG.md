@@ -1,5 +1,19 @@
 # @strimz/sdk
 
+## 0.19.3
+
+### Patch Changes
+
+- ec964ce: `WEBHOOK_DELIVERY_ID_HEADER` is now `x-strimz-delivery-id`, the header Strimz actually sends. The old value never matched, so receivers that deduplicated with the constant read nothing.
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+  - @strimz/shared-config@0.15.0
+  - @strimz/shared-types@0.24.0
+  - @strimz/shared-crypto@0.3.8
+
 ## 0.19.2
 
 ### Patch Changes

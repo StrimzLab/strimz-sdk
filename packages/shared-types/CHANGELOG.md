@@ -1,5 +1,21 @@
 # @strimz/shared-types
 
+## 0.24.0
+
+### Minor Changes
+
+- ec964ce: Add the networks a payer can send USDC from to pay a Strimz checkout (`crossChainSources`, `crossChainSource`, `parseDisabledCrossChainSources`) and the cross-chain payment attempt schemas (`crossChainAttemptViewSchema`, `crossChainStatusSchema`, `crossChainBurnInputSchema`).
+- ec964ce: Subscriptions can be signed up to with USDC sent from another network: `subscriptionSchema` gains optional `sourceChain` and `bridgeTxHash`, `crossChainNeedsPayerReasonSchema` gains `already_subscribed` and `signature_used`, and `sourceChainSchema` is exported.
+- ec964ce: Webhook test events: the event envelope gains an optional `test: true` (only on samples sent with "Send test event"), `webhookDeliverySchema` gains `test`, and `selectableWebhookEvents`, `comingSoonWebhookEvents` and `sendTestWebhookInputSchema` are exported.
+- ec964ce: Yield page (#595): `YIELD_TERMS_VERSION` and `YIELD_FEE_BPS` in shared-config, and the Yield view and input schemas (`yieldOverviewSchema`, `yieldSessionViewSchema`, `yieldMoveInputSchema`, ...) in shared-types.
+
+### Patch Changes
+
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+  - @strimz/shared-config@0.15.0
+
 ## 0.23.1
 
 ### Patch Changes

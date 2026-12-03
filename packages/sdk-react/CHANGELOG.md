@@ -1,5 +1,18 @@
 # @strimz/sdk-react
 
+## 0.6.3
+
+### Patch Changes
+
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+  - @strimz/shared-config@0.15.0
+  - @strimz/shared-types@0.24.0
+  - @strimz/sdk@0.19.3
+
 ## 0.6.2
 
 ### Patch Changes

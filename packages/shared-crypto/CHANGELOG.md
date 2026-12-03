@@ -1,5 +1,14 @@
 # @strimz/shared-crypto
 
+## 0.3.8
+
+### Patch Changes
+
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+- Updated dependencies [ec964ce]
+  - @strimz/shared-config@0.15.0
+
 ## 0.3.7
 
 ### Patch Changes
