@@ -28,6 +28,8 @@ const envelope = <N extends string, D extends z.ZodTypeAny>(name: N, data: D) =>
     apiVersion: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     mode: modeSchema,
     createdAt: isoTimestampSchema,
+    /** Only on samples sent from the dashboard's "Send test event". */
+    test: z.literal(true).optional(),
     data,
   })
 

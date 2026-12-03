@@ -68,6 +68,11 @@
       "types": "./dist/cctp.d.ts",
       "import": "./dist/cctp.js",
       "require": "./dist/cctp.cjs"
+    },
+    "./cross-chain": {
+      "types": "./dist/cross-chain.d.ts",
+      "import": "./dist/cross-chain.js",
+      "require": "./dist/cross-chain.cjs"
     }
   },
   "files": [

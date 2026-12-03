@@ -76,4 +76,4 @@ export const WEBHOOK_SIGNATURE_TOLERANCE_SECONDS = 300
 export const WEBHOOK_SIGNATURE_HEADER = 'strimz-signature'
 
 /** HTTP header carrying the unique delivery id (idempotency key for the receiver). */
-export const WEBHOOK_DELIVERY_ID_HEADER = 'strimz-delivery-id'
+export const WEBHOOK_DELIVERY_ID_HEADER = 'x-strimz-delivery-id'

@@ -10,6 +10,7 @@ export default defineConfig({
     'src/api-keys.ts',
     'src/agents.ts',
     'src/cctp.ts',
+    'src/cross-chain.ts',
   ],
   format: ['esm', 'cjs'],
   dts: true,

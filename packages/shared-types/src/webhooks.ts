@@ -7,6 +7,7 @@
  */
 
 import { z } from 'zod'
+import { AGENT_CAPABILITIES } from '@strimz/shared-config'
 import { httpsUrlSchema, idSchema, isoTimestampSchema, modeSchema } from './common.js'
 
 // ---------- Event name ----------
@@ -39,6 +40,18 @@ export const webhookEventNameSchema = z.enum([
   'compliance.wallet_blocked',
 ])
 export type WebhookEventName = z.infer<typeof webhookEventNameSchema>
+
+// Nothing emits these until wallet screening ships.
+export const comingSoonWebhookEvents: readonly WebhookEventName[] =
+  webhookEventNameSchema.options.filter((event) => event.startsWith('compliance.'))
+
+/** The events a merchant can subscribe to, and send as a test. */
+export const selectableWebhookEvents: readonly WebhookEventName[] =
+  webhookEventNameSchema.options.filter(
+    (event) =>
+      !comingSoonWebhookEvents.includes(event) &&
+      (AGENT_CAPABILITIES.commerce.available || !event.startsWith('agent.job_')),
+  )
 
 // ---------- Endpoints ----------
 
@@ -99,6 +112,8 @@ export const webhookDeliverySchema = z.object({
   lastError: z.string().max(1000).nullable(),
   nextAttemptAt: isoTimestampSchema.nullable(),
   deliveredAt: isoTimestampSchema.nullable(),
+  /** A sample sent with "Send test event". */
+  test: z.boolean(),
   createdAt: isoTimestampSchema,
 })
 export type WebhookDelivery = z.infer<typeof webhookDeliverySchema>
@@ -120,3 +135,12 @@ export const replayDeliveryInputSchema = z.object({
 })
 export type ReplayDeliveryInput = z.input<typeof replayDeliveryInputSchema>
 export type ReplayDeliveryParsed = z.output<typeof replayDeliveryInputSchema>
+
+export const sendTestWebhookInputSchema = z
+  .object({
+    type: webhookEventNameSchema.refine((t) => selectableWebhookEvents.includes(t), {
+      message: 'this event type cannot be sent as a test',
+    }),
+  })
+  .strict()
+export type SendTestWebhookInput = z.infer<typeof sendTestWebhookInputSchema>

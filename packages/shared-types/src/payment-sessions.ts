@@ -53,6 +53,18 @@ export const callbackUrlSchema = z
     message: 'must be an http:// or https:// URL',
   })
 
+/** The network a payment's USDC was sent from (the `SourceChain` enum). */
+export const sourceChainSchema = z.enum([
+  'arc',
+  'ethereum',
+  'base',
+  'polygon',
+  'arbitrum',
+  'optimism',
+  'avalanche',
+  'solana',
+])
+
 export const paymentSessionSchema = z.object({
   id: idSchema,
   merchantId: idSchema,
@@ -87,9 +99,7 @@ export const paymentSessionSchema = z.object({
   payerEmail: z.string().email().nullable(),
   successUrl: callbackUrlSchema.nullable(),
   cancelUrl: callbackUrlSchema.nullable(),
-  sourceChain: z
-    .enum(['arc', 'ethereum', 'base', 'polygon', 'arbitrum', 'optimism', 'avalanche', 'solana'])
-    .nullable(),
+  sourceChain: sourceChainSchema.nullable(),
   bridgeTxHash: evmTxHashSchema.nullable(),
   onchainTxHash: evmTxHashSchema.nullable(),
   checkoutUrl: z.string().url(),
@@ -137,16 +147,7 @@ export type CreatePaymentSessionInput = z.input<typeof createPaymentSessionInput
 export type CreatePaymentSessionParsed = z.output<typeof createPaymentSessionInputSchema>
 
 export const submitPaymentSessionInputSchema = z.object({
-  sourceChain: z.enum([
-    'arc',
-    'ethereum',
-    'base',
-    'polygon',
-    'arbitrum',
-    'optimism',
-    'avalanche',
-    'solana',
-  ]),
+  sourceChain: sourceChainSchema,
   onchainTxHash: evmTxHashSchema,
   bridgeTxHash: evmTxHashSchema.optional(),
   payerWalletAddress: evmAddressSchema,

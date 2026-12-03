@@ -28,8 +28,6 @@ export const CCTP_CONTRACTS: Record<ArcEnvironment, CCTPContractSet> = {
     domainId: 26,
   },
   mainnet: {
-    // Pending Circle's mainnet publication of CCTP V2 addresses for Arc.
-    // Testnet values are mirrored as a placeholder so type signatures stay non-null.
     tokenMessengerV2: '0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d',
     messageTransmitterV2: '0x81D40F21F12A8F0E3252Bccb954D722d4c464B64',
     gatewayWallet: '0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE',
@@ -65,4 +63,10 @@ export const CCTP_SUPPORTED_SOURCE_CHAINS: readonly CCTPSourceChain[] = [
 
 export function getCctpContracts(env: ArcEnvironment): CCTPContractSet {
   return CCTP_CONTRACTS[parseArcEnvironment(env)]
+}
+
+/** Circle's attestation service (Iris) for each environment. */
+export const CCTP_IRIS_BASE_URL: Record<ArcEnvironment, string> = {
+  testnet: 'https://iris-api-sandbox.circle.com',
+  mainnet: 'https://iris-api.circle.com',
 }

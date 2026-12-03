@@ -18,7 +18,7 @@ import {
   paymentCurrencySchema,
   tokenAmountSchema,
 } from './common.js'
-import { callbackUrlSchema } from './payment-sessions.js'
+import { callbackUrlSchema, sourceChainSchema } from './payment-sessions.js'
 
 // ---------- Plans ----------
 
@@ -167,6 +167,9 @@ export const subscriptionSchema = z.object({
   gracePeriodHours: z.number().int().min(0).max(72),
   cancelledAt: isoTimestampSchema.nullable(),
   cancelledBy: subscriptionCancellerSchema.nullable().optional(),
+  /** Set when the first charge was sent from another network. */
+  sourceChain: sourceChainSchema.nullable().optional(),
+  bridgeTxHash: evmTxHashSchema.nullable().optional(),
   metadata: metadataSchema,
   createdAt: isoTimestampSchema,
   updatedAt: isoTimestampSchema,
