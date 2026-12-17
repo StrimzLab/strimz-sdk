@@ -67,6 +67,14 @@ describe('useStrimzSubscribe popup', () => {
     expect(url.searchParams.get('parent')).toBe(window.location.origin)
   })
 
+  it('opens a new tab in the same window, not a sized popup window', () => {
+    const { open, hook } = setup()
+    act(() => hook.result.current.open('plan_1'))
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(open.mock.calls[0]).toHaveLength(2)
+    expect(open.mock.calls[0]?.[1]).toBe('strimz-checkout')
+  })
+
   it('redirects to the plan checkout without host parameters', () => {
     const assign = vi.fn()
     vi.spyOn(window, 'location', 'get').mockReturnValue({

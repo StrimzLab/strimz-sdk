@@ -61,10 +61,11 @@ export function useHostedPopup<M>(config: {
         window.location.assign(url(checkoutOrigin, id, null))
         return
       }
+      // No size features: those make browsers open a bare window without the payer's
+      // wallet extension. A plain call opens a tab that keeps window.opener.
       const w = window.open(
         url(checkoutOrigin, id, { mode: 'popup', parentOrigin: window.location.origin }),
         'strimz-checkout',
-        'width=480,height=720',
       )
       popupRef.current = w
       idRef.current = id

@@ -35,7 +35,7 @@ export interface StrimzPayButtonProps extends Omit<
 }
 
 /**
- * Drop-in pay button. Opens Strimz hosted checkout in a popup or redirect.
+ * Drop-in pay button. Opens Strimz hosted checkout in a new tab or redirect.
  *
  *   <StrimzPayButton sessionId={sess.id} onSuccess={(tx) => router.push('/done')} />
  */

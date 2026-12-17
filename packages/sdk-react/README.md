@@ -91,12 +91,12 @@ standard `<button>` attribute as well as the props below.
 | Prop                 | Default           | Notes                                                            |
 | -------------------- | ----------------- | ---------------------------------------------------------------- |
 | `sessionId`          | required          | Returned by `strimz.paymentSessions.create(...)` on your backend |
-| `mode`               | `popup`           | `popup` or `redirect`                                            |
+| `mode`               | `popup`           | `popup` (new tab) or `redirect`                                  |
 | `theme`              | `auto`            | `auto`, `light`, or `dark`. Has no visual effect today           |
 | `size`               | `md`              | `sm`, `md`, or `lg`                                              |
 | `label`              | `Pay with Strimz` | Override the button content                                      |
 | `onSuccess(txHash?)` | none              | Fires on `strimz:checkout:success` postMessage                   |
-| `onCancel()`         | none              | Fires on `strimz:checkout:cancel` or popup close                 |
+| `onCancel()`         | none              | Fires on `strimz:checkout:cancel` or when the tab is closed      |
 | `onError(error)`     | none              | Typed `Error`; narrow with `instanceof StrimzCheckoutError`      |
 
 The button opens the hosted checkout. The hosted page handles wallet
@@ -106,7 +106,7 @@ so no callbacks fire; use your `successUrl` and webhooks instead.
 ### `<StrimzCheckoutEmbed />`
 
 Iframe-embedded checkout for merchants who want the flow inside their
-page rather than in a popup.
+page rather than in a new tab.
 
 ```tsx
 <StrimzCheckoutEmbed
@@ -141,7 +141,7 @@ The same button and embed for a subscription plan. Pass the plan id; there's no 
 ```
 
 - `onSuccess({ subscriptionId, txHash })`: `subscriptionId` is `null` if Strimz hadn't recorded the subscription within 30 seconds. The `subscription.created` webhook carries it.
-- `onCancel()`: the payer cancelled or closed the popup.
+- `onCancel()`: the payer cancelled or closed the checkout tab.
 - `onError(error)`: a `StrimzSubscriptionError` with `code` (`load_failed`, `merchant_not_ready`, `payment_reverted` or `already_subscribed`), `planId` and `message`.
 
 The button takes the `<StrimzPayButton />` props (`mode`, `theme`, `size`, `label`). The embed takes the `<StrimzCheckoutEmbed />` props, with `height` defaulting to `640`.
@@ -180,7 +180,7 @@ function PaymentStatus({ sessionId }: { sessionId: string }) {
 ## Security
 
 - The checkout posts its result only to the page that opened it, using that page's exact origin, never `'*'`.
-- A result is accepted only when it comes from `checkoutOrigin`, from this component's own iframe or popup, for the session it opened, and matches the shared message schema. Another page or frame cannot spoof a success event.
+- A result is accepted only when it comes from `checkoutOrigin`, from this component's own iframe or checkout tab, for the session it opened, and matches the shared message schema. Another page or frame cannot spoof a success event.
 - `<StrimzProvider />` rejects secret keys (`sk_*`), so a misconfigured environment fails loudly.
 
 ## SSR and React Server Components

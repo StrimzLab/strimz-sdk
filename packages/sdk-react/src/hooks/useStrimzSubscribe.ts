@@ -14,7 +14,7 @@ export interface UseStrimzSubscribeOptions {
   /** How to open the plan checkout. Default `popup`. */
   mode?: CheckoutMode
   onSuccess?: (result: StrimzSubscriptionResult) => void
-  /** Called when the payer cancels or closes the popup. */
+  /** Called when the payer cancels or closes the checkout tab. */
   onCancel?: () => void
   onError?: (error: StrimzSubscriptionError) => void
 }
