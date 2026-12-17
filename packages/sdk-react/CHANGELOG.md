@@ -1,5 +1,11 @@
 # @strimz/sdk-react
 
+## 0.7.0
+
+### Minor Changes
+
+- 9c3e8ff: `popup` mode now opens hosted checkout in a new tab of the current browser window instead of a separate sized window, so payers keep their wallet extensions. Results, cancels and closing the tab are reported to your page as before. No code change needed.
+
 ## 0.6.3
 
 ### Patch Changes
