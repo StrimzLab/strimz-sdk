@@ -35,7 +35,7 @@ export function uuid(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
 }
 
-function getRandomValues(buf: Uint8Array): void {
+function getRandomValues(buf: Uint8Array<ArrayBuffer>): void {
   const c = globalThis.crypto
   if (!c || typeof c.getRandomValues !== 'function') {
     throw new Error('crypto.getRandomValues is not available in this runtime')

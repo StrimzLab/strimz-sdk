@@ -7,12 +7,7 @@
  */
 
 export type AgentCapability =
-  | 'identity'
-  | 'recovery'
-  | 'routing'
-  | 'cashflow'
-  | 'commerce'
-  | 'pricing_intelligence'
+  'identity' | 'recovery' | 'routing' | 'cashflow' | 'commerce' | 'pricing_intelligence'
 
 export interface AgentCapabilityDescriptor {
   id: AgentCapability
