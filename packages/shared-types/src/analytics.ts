@@ -23,9 +23,9 @@ const currencyAmountsShape = {
 export const currencyAmountsSchema = z.object(currencyAmountsShape).strict()
 export type CurrencyAmounts = z.infer<typeof currencyAmountsSchema>
 
-function countsByStatusSchema<T extends [string, ...string[]]>(statuses: z.ZodEnum<T>) {
+function countsByStatusSchema<T extends string>(statuses: z.ZodEnum<{ [K in T]: K }>) {
   const shape = Object.fromEntries(statuses.options.map((s) => [s, uintSchema])) as {
-    [K in T[number]]: typeof uintSchema
+    [K in T]: typeof uintSchema
   }
   return z.object(shape).strict()
 }
@@ -143,7 +143,7 @@ export type StatsMrr = z.infer<typeof statsMrrSchema>
 export const statsLtvQuerySchema = z
   .object({
     currency: paymentCurrencySchema,
-    limit: z.coerce.number().int().min(1).max(100).default(25),
+    limit: z.coerce.number<number>().int().min(1).max(100).default(25),
     cursor: z.string().min(1).max(200).optional(),
   })
   .strict()
@@ -253,7 +253,7 @@ export const adminTopMerchantsQuerySchema = z
   .object({
     currency: paymentCurrencySchema,
     mode: modeSchema.default('live'),
-    limit: z.coerce.number().int().min(1).max(50).default(10),
+    limit: z.coerce.number<number>().int().min(1).max(50).default(10),
   })
   .strict()
 export type AdminTopMerchantsQuery = z.input<typeof adminTopMerchantsQuerySchema>

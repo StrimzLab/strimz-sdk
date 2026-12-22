@@ -7,7 +7,7 @@ describe('tokenAmountSchema', () => {
     (input) => {
       const result = tokenAmountSchema.safeParse(input)
       expect(result.success).toBe(false)
-      expect(result.error?.issues[0]?.code).toBe('invalid_string')
+      expect(result.error?.issues[0]?.code).toBe('invalid_format')
     },
   )
 

@@ -49,10 +49,18 @@ export const tokenAmountSchema = z
 /** Unsigned integer up to 2^53 - 1; validated and returned as number. */
 export const uintSchema = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 
+// zod 3's datetime rule, which the API has always accepted. zod 4's is stricter
+// (no minutes-only times, no +HHMM offsets) and would break existing callers.
+const isoDate =
+  '((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))'
+const isoTime = '([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?'
+const isoTimestampPattern = new RegExp(`^${isoDate}T${isoTime}(Z|([+-]\\d{2}:?\\d{2}))$`)
+
 /** ISO-8601 timestamp string (`.toISOString()`-compatible). */
 export const isoTimestampSchema = z
   .string()
-  .datetime({ offset: true, message: 'must be an ISO-8601 timestamp' })
+  .regex(isoTimestampPattern, 'must be an ISO-8601 timestamp')
+  .meta({ format: 'date-time' })
 
 /** Two-letter ISO-3166 country code. */
 export const countryCodeSchema = z
@@ -77,13 +85,16 @@ export const makePaginatedSchema = <T extends z.ZodTypeAny>(item: T) =>
   })
 
 /** Free-form metadata bag the API round-trips for merchants. */
-export const metadataSchema = z
+// Use this, not metadataSchema, under .optional(): zod 4 would fill in metadataSchema's
+// default and overwrite the stored metadata on updates.
+export const metadataRecordSchema = z
   .record(
     z.string().min(1).max(40),
     z.union([z.string().max(500), z.number(), z.boolean(), z.null()]),
   )
   .refine((m) => Object.keys(m).length <= 50, 'at most 50 metadata keys')
-  .default({})
+
+export const metadataSchema = metadataRecordSchema.default({})
 
 /** Environment mode carried on every mode-scoped resource. */
 export const modeSchema = z.enum(['test', 'live'])

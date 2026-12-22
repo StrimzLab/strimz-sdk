@@ -14,6 +14,7 @@ import {
   evmTxHashSchema,
   idSchema,
   isoTimestampSchema,
+  metadataRecordSchema,
   metadataSchema,
   paymentCurrencySchema,
   tokenAmountSchema,
@@ -85,7 +86,7 @@ export const createSubscriptionPlanInputSchema = z.object({
   trialPeriodDays: z.number().int().min(0).max(365).optional(),
   successUrl: callbackUrlSchema.optional(),
   cancelUrl: callbackUrlSchema.optional(),
-  metadata: metadataSchema.optional(),
+  metadata: metadataRecordSchema.optional(),
 })
 export type CreateSubscriptionPlanInput = z.input<typeof createSubscriptionPlanInputSchema>
 export type CreateSubscriptionPlanParsed = z.output<typeof createSubscriptionPlanInputSchema>

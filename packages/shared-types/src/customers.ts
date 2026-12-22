@@ -11,6 +11,7 @@ import {
   evmAddressSchema,
   idSchema,
   isoTimestampSchema,
+  metadataRecordSchema,
   metadataSchema,
 } from './common.js'
 
@@ -35,7 +36,7 @@ export const upsertCustomerInputSchema = z.object({
   email: emailSchema.optional(),
   externalRef: z.string().min(1).max(120).optional(),
   displayName: z.string().min(1).max(120).optional(),
-  metadata: metadataSchema.optional(),
+  metadata: metadataRecordSchema.optional(),
 })
 export type UpsertCustomerInput = z.input<typeof upsertCustomerInputSchema>
 export type UpsertCustomerParsed = z.output<typeof upsertCustomerInputSchema>

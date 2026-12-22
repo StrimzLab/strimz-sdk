@@ -13,6 +13,7 @@ import {
   idSchema,
   isoTimestampSchema,
   merchantTierSchema,
+  metadataRecordSchema,
   metadataSchema,
 } from './common.js'
 
@@ -84,7 +85,7 @@ export const updateMerchantInputSchema = z
     websiteUrl: z.string().url().nullable(),
     logoUrl: z.string().url().nullable(),
     countryCode: z.string().length(2).nullable(),
-    metadata: metadataSchema,
+    metadata: metadataRecordSchema,
     emailPrefs: merchantEmailPrefsSchema.partial(),
   })
   .partial()

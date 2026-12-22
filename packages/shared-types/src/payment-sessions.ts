@@ -15,6 +15,7 @@ import {
   evmTxHashSchema,
   idSchema,
   isoTimestampSchema,
+  metadataRecordSchema,
   metadataSchema,
   paymentCurrencySchema,
   tokenAmountSchema,
@@ -141,7 +142,7 @@ export const createPaymentSessionInputSchema = z.object({
       z.enum(['arc', 'ethereum', 'base', 'polygon', 'arbitrum', 'optimism', 'avalanche', 'solana']),
     )
     .optional(),
-  metadata: metadataSchema.optional(),
+  metadata: metadataRecordSchema.optional(),
 })
 export type CreatePaymentSessionInput = z.input<typeof createPaymentSessionInputSchema>
 export type CreatePaymentSessionParsed = z.output<typeof createPaymentSessionInputSchema>
