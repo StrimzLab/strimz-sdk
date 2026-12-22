@@ -1,5 +1,13 @@
 # @strimz/sdk-react
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [8632c09]
+  - @strimz/shared-types@0.25.0
+  - @strimz/sdk@0.20.0
+
 ## 0.7.0
 
 ### Minor Changes

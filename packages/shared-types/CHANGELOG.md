@@ -1,5 +1,15 @@
 # @strimz/shared-types
 
+## 0.25.0
+
+### Minor Changes
+
+- 8632c09: Move to zod 4 (`^4.6.6`). zod below 4.6.6 is affected by GHSA-mrhx-c7xc-m3w5, so installing these packages no longer triggers that `npm audit` warning.
+
+  If you only call SDK methods, nothing changes for you. If you reuse the schemas we export (for example `createPaymentSessionInputSchema`) with your own zod, use zod 4: zod 4 schemas can't be nested inside zod 3 schemas, and a failed `safeParse()` returns a zod 4 `ZodError` (read `.issues`; `.errors` is gone). Validation rules are unchanged. Where zod's own default wording shows through, messages now follow zod 4.
+
+  New: `metadataRecordSchema`, the metadata rule without the `{}` default. Use it under `.optional()`, where zod 4 would otherwise fill in the default.
+
 ## 0.24.0
 
 ### Minor Changes
